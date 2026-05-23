@@ -1,0 +1,174 @@
+---
+import Welcome from '../components/Welcome.astro';
+import Layout from '../layouts/Layout.astro';
+
+import HeroKeyLogo from '../assets/hero-key-logo.webp'
+
+import HeroKeyBackground from '../assets/hero-key-background.webp'
+
+import LogoVIIcon from '../assets/logo-vi.svg'
+
+import PlayButtonIcon from '../assets/play-button.svg'
+
+import LogoCutted from '../assets/logo-cutted.svg'
+
+import FullLogo from '../assets/full-logo.webp'
+
+import Ps5Icon from '../assets/ps5.svg'
+
+import XboxIcon from '../assets/xbox.svg'
+
+---
+
+<Layout>
+	<div id="logo-mask" class="fixed top-0 w-full h-screen">
+	<section>
+		<picture id="hero-key"
+		class="inset-0 h-full scale-110 block overflow-hidden fixed"
+		>
+		<img id="hero-key-logo"
+			src={HeroKeyLogo.src}
+			class="absolute w-full h-full object-cover"
+		/>
+		<img id="hero-key-background"
+			src={HeroKeyBackground.src}
+			class="h-full w-full object-cover"
+		/>
+		</picture>
+	</section>
+	</div>
+
+	<div
+		id="logoVI"
+		class="fixed flex flex-col items-center justify-between h-screen px-20 py-16 w-full">
+		<header class="flex justify-between w-full">
+		<LogoVIIcon class="size-10 text-white hover:text-yellow-100 transition-colors duration-500 cursor-pointer"/>
+			
+		</header>
+
+		<button class="m-auto cursor-pointer inline-block ">
+			<PlayButtonIcon id="hero-play-button"
+			class="text-white m-auto size-20 backdrop-blur-3xl rounded-full hover:scale-110 transition-transform duration-500"/>
+		</button>
+
+		<footer id="hero-footer" class="absolute bottom-0 m-auto">
+			<LogoCutted class="text-white w-24 drop-shadow-[0_0_2px_rgba(255,255,255,.5),0_0_8px_#000]"/>
+			<span class="absolute uppercase top-13 tracking-[3px] whitespace-nowrap text-center font-medium text-shadow-[0_0_2px_rgba(255,255,255,.5),0_0_8px_#000] left-1/2 -translate-x-1/2 text-sm">Ver el Tráiler 2</span>
+	
+	</div>
+
+	<section  id="next-part"
+	class="fixed inset-0 flex flex-col justify-center items-center opacity-0 pointer-events-none top-20 text-white z-50">
+
+	
+	<img id="logofull"
+		src={FullLogo.src}
+		class="w-42 mb-6 z-50"
+	/>
+
+	<div id="release-wrapped"
+		class="relative flex flex-col items-center">
+
+		<div id="reveal-glow"
+			class="absolute w-[200px] h-[200px] rounded-full bg-pink-500/30 blur-3xl opacity-0 scale-0 pointer-events-none">
+		</div>
+
+			<div id="release-content"
+				class="relative opacity-0 blur-md scale-95"
+			>
+				<div id="release-text"
+					class="relative flex flex-col items-center leading-none tracking-tight font-black uppercase scale-90"
+					>
+					<span class="block text-[6vw] bg-gradient-to-r texto-color from-pink-500 to-orange-300 bg-clip-text text-transparent">
+					DISPONIBLE
+					</span>
+					<span class="block text-[6vw] bg-gradient-to-r texto-color from-pink-500 to-orange-300 bg-clip-text text-transparent">
+					EL 19 DE NOVIEMBRE
+					</span>
+					<span class="block text-[6vw] bg-gradient-to-r texto-color from-pink-500 to-orange-300 bg-clip-text text-transparent">
+					DE 2026
+					</span>
+				
+					<div id="GameIcons"
+					class="flex items-center gap-6 mt-8"
+					>
+					<Ps5Icon class="h-6 w-auto"/>
+					<XboxIcon class="h-6 w-auto"/>
+				</div>
+			</div>	
+	</div>
+
+	</section>
+
+	<section id="front-text"
+			class="fixed inset-0 flex flex-col items-center opacity-0 pointer-events-none mt-40 mr-90">
+
+		<div id="vice-text"
+			class="relative flex flex-col items-center leading-none font-bold tracking-tight scale-70"
+			>
+			<span class="block text-[6vw] bg-gradient-to-r texto-color from-pink-500 to-orange-300 bg-clip-text text-transparent">
+				Vice City, USA.</span>
+
+		</div>
+	</section>
+</Layout>
+
+
+<style>
+	#logo-mask {
+
+		background:white;
+
+		-webkit-mask-image: url("/logo-stack.svg") ;
+		-webkit-mask-position: center 25%;
+		-webkit-mask-repeat: no-repeat;
+		-webkit-mask-size: clamp(6000vh, 3000%, 0vh);
+
+		mask-image: url("/logo-stack.svg");
+		mask-position: center 25%;
+		mask-repeat: no-repeat;
+		mask-size: clamp(6000vh, 3000%, 0vh);
+
+	}
+</style>
+
+<script>
+	import {gsap} from "gsap"
+	import {ScrollTrigger} from "gsap/ScrollTrigger"
+
+	gsap.registerPlugin(ScrollTrigger)
+
+	const tl = gsap.timeline({ 
+		ease: "power2.out",
+		scrollTrigger: {
+			scrub: 2,
+		},
+	})
+
+	tl.to("#hero-key", {duration: 1, scale: 1})
+	.to("#hero-key-logo", {opacity: 0}, "<")
+	.to("#hero-footer", {opacity: 0}, "<")
+	.to("#hero-play-button", {opacity: 0}, "<")
+	.to("#logo-mask", {
+		webkitmaskSize: "clamp(20vh, 25%, 30vh)", 
+		maskSize: "clamp(20vh, 25%, 30vh)",
+	}, 0.15)
+	.to("#hero-key", {
+		opacity: 0, duration: 0.2
+	}, 0.4)
+
+	.to("#next-part", {duration: 0.2, opacity: 1, scale: 1}, 0.65)
+	.to("#logofull", {scale: 1, duration: 1}, "<")
+
+	.to("#reveal-glow", {
+		opacity: 1, scale: 2, duration: 1, ease:"power2.out"}, "-=0.2")
+
+	.to("#release-content", {opacity: 1, scale: 1, duration: 1.2, filter: "blur(0px)"}, "-=0.4")
+	.to("#gameIcons", {opacity: 1, duration: 1}, "-=0.5")
+	.to("#logo-mask", {opacity: 0, duration: 0.2 }, "<")
+	.to("#next-part", {opacity: 0, durationn: 0.2}, "<")
+
+	.to("#front-text", {duration: 1, scale: 1, opacity: 1}, "-=0.05")
+</script>
+
+
